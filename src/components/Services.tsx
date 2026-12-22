@@ -5,7 +5,6 @@ interface ServiceItem {
   index: string;
   title: string;
   description: string;
-  flowPill?: string;
 }
 
 const SERVICES: ServiceItem[] = [
@@ -13,26 +12,46 @@ const SERVICES: ServiceItem[] = [
     index: '[001]',
     title: 'Strategic Ad Creatives',
     description:
-      'Research-backed scripts, scroll-stopping hooks, and direct-response ad variations engineered to win attention and lower your cost per acquisition.',
+      'Direct-response hooks, UGC, and high-trust ad concepts engineered to stop the scroll—whether driving product purchases or high-ticket inquiries.',
   },
   {
     index: '[002]',
     title: 'Full-Funnel Paid Ads',
     description:
-      'End-to-end paid acquisition built as one cohesive pipeline—from winning ad click, to high-converting landing page, all the way to completed order.',
-    flowPill: 'Ads → Landing Page → Order',
+      'End-to-end Meta acquisition tailored to your business model—turning cold clicks into orders or pre-qualified leads.',
   },
   {
     index: '[003]',
     title: 'Social Media Management',
     description:
-      'Consistent brand positioning, organic content systems, and community momentum that build trust and warm up cold audiences before they ever click an ad.',
+      'Authority-building content and consistent brand presence that builds buyer trust across Instagram and Facebook before they ever book or buy.',
   },
   {
     index: '[004]',
     title: 'Profit & Data Tracking',
     description:
-      'Clean attribution, contribution margin analysis, and real-time KPI tracking so you always know your true ROAS, blended CAC, and where the next dollar goes.',
+      'Clear tracking of cost per order, cost per qualified lead, and true net margin so every scaled rupee or dollar is accountable.',
+  },
+];
+
+interface TrackItem {
+  label: string;
+  title: string;
+  description: string;
+}
+
+const TRACKS: TrackItem[] = [
+  {
+    label: 'TRACK A',
+    title: 'Brands & E-Commerce',
+    description:
+      'Scroll-stopping creative sprints, Meta Ads scaling, and full-funnel conversion systems built to drive profitable daily orders.',
+  },
+  {
+    label: 'TRACK B',
+    title: 'High-Ticket & Lead Gen',
+    description:
+      'Real Estate • Wholesale Suppliers — Targeted Meta Ads, pre-qualification funnels, and strategic messaging built to bring high-intent buyers, investors, and wholesale accounts directly to your inbox.',
   },
 ];
 
@@ -119,13 +138,13 @@ export const Services: React.FC = () => {
           >
             <div
               title="Instagram Growth & Ads"
-              className="w-12 h-12 rounded-xl bg-white border border-white/80 shadow-[0_8px_24px_rgba(6,28,11,0.2)] flex items-center justify-center text-[#0F3D19] hover:text-[#16A34A] hover:-translate-y-0.5 transition-all duration-200"
+              className="w-12 h-12 rounded-xl bg-white border border-white/80 shadow-[0_8px_24px_rgba(6,28,11,0.2)] flex items-center justify-center text-[#0F3D19] hover:text-[#15803D] hover:-translate-y-0.5 transition-all duration-200"
             >
               <InstagramBadgeIcon />
             </div>
             <div
               title="Facebook Ads & Scaling"
-              className="w-12 h-12 rounded-xl bg-white border border-white/80 shadow-[0_8px_24px_rgba(6,28,11,0.2)] flex items-center justify-center text-[#0F3D19] hover:text-[#16A34A] hover:-translate-y-0.5 transition-all duration-200"
+              className="w-12 h-12 rounded-xl bg-white border border-white/80 shadow-[0_8px_24px_rgba(6,28,11,0.2)] flex items-center justify-center text-[#0F3D19] hover:text-[#15803D] hover:-translate-y-0.5 transition-all duration-200"
             >
               <FacebookBadgeIcon />
             </div>
@@ -140,28 +159,46 @@ export const Services: React.FC = () => {
               className="bg-white border border-[#0F3D19]/10 rounded-2xl p-6 md:p-7 flex flex-col justify-between shadow-[0_12px_32px_rgba(6,28,11,0.16)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_44px_rgba(6,28,11,0.24)]"
             >
               <div>
-                <div className="font-mono text-xs font-medium tracking-[0.14em] text-[#16A34A] tabular-nums">
+                <div className="font-mono text-[11px] font-medium tracking-[0.18em] text-[#15803D] tabular-nums">
                   {service.index}
                 </div>
 
-                <h3 className="mt-5 text-xl font-bold tracking-tight text-[#0F3D19]">
+                <h3 className="mt-5 text-xl font-semibold tracking-tight text-[#0F3D19]">
                   {service.title}
                 </h3>
 
-                <p className="mt-3 text-sm md:text-[15px] leading-relaxed text-[#3B5240]">
+                <p className="mt-3 font-sans font-normal text-sm md:text-[15px] leading-relaxed text-[#3B5240]">
                   {service.description}
                 </p>
               </div>
-
-              {service.flowPill && (
-                <div className="mt-6 pt-4 border-t border-[#0F3D19]/10">
-                  <span className="inline-flex items-center font-mono text-[11px] font-medium tracking-[0.02em] bg-[#16A34A]/10 text-[#16A34A] border border-[#16A34A]/20 rounded-full px-3 py-1 whitespace-nowrap">
-                    {service.flowPill}
-                  </span>
-                </div>
-              )}
             </article>
           ))}
+        </div>
+
+        {/* Minimal 2-Column "Who We Scale" Band */}
+        <div className="mt-10 pt-10 border-t border-white/15">
+          <div className="font-mono text-[11px] font-medium tracking-[0.22em] uppercase text-[#4ADE80] mb-5 text-center md:text-left">
+            [ WHO WE SCALE ]
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {TRACKS.map((track) => (
+              <div
+                key={track.label}
+                className="rounded-2xl border border-white/15 bg-white/[0.06] backdrop-blur-sm p-6 md:p-8 transition-colors duration-200 hover:border-[#4ADE80]/45 hover:bg-white/[0.09]"
+              >
+                <div className="font-mono text-[11px] font-medium tracking-[0.22em] text-[#4ADE80] uppercase">
+                  {track.label}
+                </div>
+                <h3 className="mt-2.5 text-2xl font-semibold tracking-tight text-white">
+                  {track.title}
+                </h3>
+                <p className="mt-3 font-sans font-normal text-sm md:text-[15px] leading-relaxed text-[#E2F0E5]">
+                  {track.description}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

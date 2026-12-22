@@ -61,7 +61,7 @@ export const VideoShowcase: React.FC = () => {
       <div className="max-w-6xl mx-auto">
         {/* Centered Header */}
         <div className="flex flex-col items-center text-center">
-          <div className="font-mono text-xs font-medium tracking-[0.15em] text-[#16A34A] uppercase mb-4">
+          <div className="font-mono text-[11px] font-medium tracking-[0.22em] text-[#15803D] uppercase mb-4">
             [ THE SCALEHOUSE REEL ]
           </div>
 

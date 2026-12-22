@@ -3,18 +3,36 @@ import {
   AlertCircle,
   Check,
   CheckCircle2,
+  ChevronDown,
   Copy,
   Loader2,
   Mail,
 } from 'lucide-react';
 import { DualLayerHeadline } from './DualLayerHeadline';
 
-const RECIPIENT_EMAIL = 'rohitscales01@gmail.com';
+const RECIPIENT_EMAIL = 'rohitchaudhari09091@gmail.com';
+
+const BUSINESS_CATEGORIES = [
+  'Brand / E-Commerce',
+  'Real Estate',
+  'Wholesale Supplier / B2B',
+  'Other High-Ticket Business',
+] as const;
+
+const PRIMARY_GOALS = [
+  'Scale Brand Sales & Orders',
+  'Generate High-Ticket Qualified Leads',
+] as const;
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_REGEX = /^[+\d][\d\s().-]{6,22}$/;
 
 interface FormState {
   nameAndBrand: string;
+  businessCategory: string;
+  primaryGoal: string;
   websiteOrSocial: string;
-  workEmail: string;
+  contactInfo: string;
   bottleneck: string;
   companyFax: string;
 }
@@ -28,37 +46,31 @@ interface SubmissionResult {
 
 const INITIAL_FORM: FormState = {
   nameAndBrand: '',
+  businessCategory: '',
+  primaryGoal: PRIMARY_GOALS[0],
   websiteOrSocial: '',
-  workEmail: '',
+  contactInfo: '',
   bottleneck: '',
   companyFax: '',
 };
 
-function buildMailtoHref(values: FormState): string {
-  const subject = `New Scalehouse Application — ${values.nameAndBrand.trim()}`;
-  const body = [
-    'Hi Scalehouse team,',
-    '',
-    `Name & Brand: ${values.nameAndBrand.trim()}`,
-    `Website / Instagram: ${values.websiteOrSocial.trim()}`,
-    `Work Email: ${values.workEmail.trim()}`,
-    '',
-    'Biggest Growth Bottleneck:',
-    values.bottleneck.trim(),
-  ].join('\n');
-
-  return `mailto:${RECIPIENT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
-
 function buildPlainTextSummary(values: FormState): string {
   return [
-    `Name & Brand: ${values.nameAndBrand.trim()}`,
-    `Website / Instagram: ${values.websiteOrSocial.trim()}`,
-    `Work Email: ${values.workEmail.trim()}`,
+    `Name & Company / Brand: ${values.nameAndBrand.trim()}`,
+    `Business Category: ${values.businessCategory}`,
+    `Primary Goal: ${values.primaryGoal}`,
+    `Website / Instagram / Page: ${values.websiteOrSocial.trim()}`,
+    `Work Email / WhatsApp: ${values.contactInfo.trim()}`,
     '',
-    'Biggest Growth Bottleneck:',
+    'Current Bottleneck:',
     values.bottleneck.trim(),
   ].join('\n');
+}
+
+function buildMailtoHref(values: FormState): string {
+  const subject = `New Scalehouse Application — ${values.nameAndBrand.trim()}`;
+  const body = `Hi Scalehouse team,\n\n${buildPlainTextSummary(values)}`;
+  return `mailto:${RECIPIENT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 export const ApplicationSection: React.FC = () => {
@@ -73,23 +85,32 @@ export const ApplicationSection: React.FC = () => {
     const nextErrors: FormErrors = {};
 
     if (!values.nameAndBrand.trim()) {
-      nextErrors.nameAndBrand = 'Please enter your name and brand name.';
+      nextErrors.nameAndBrand = 'Please enter your name and company or brand name.';
+    }
+
+    if (!values.businessCategory) {
+      nextErrors.businessCategory = 'Please select your business category.';
+    }
+
+    if (!values.primaryGoal) {
+      nextErrors.primaryGoal = 'Please select your primary goal.';
     }
 
     if (!values.websiteOrSocial.trim()) {
-      nextErrors.websiteOrSocial = 'Please share your website or Instagram URL.';
+      nextErrors.websiteOrSocial = 'Please share your website, Instagram, or page link.';
     }
 
-    const emailTrimmed = values.workEmail.trim();
-    if (!emailTrimmed) {
-      nextErrors.workEmail = 'Work email is required.';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrimmed)) {
-      nextErrors.workEmail = 'Enter a valid email address (e.g. founder@brand.com).';
+    const contactTrimmed = values.contactInfo.trim();
+    if (!contactTrimmed) {
+      nextErrors.contactInfo = 'Work email or WhatsApp number is required.';
+    } else if (!EMAIL_REGEX.test(contactTrimmed) && !PHONE_REGEX.test(contactTrimmed)) {
+      nextErrors.contactInfo =
+        'Enter a valid email address or WhatsApp phone number.';
     }
 
     if (!values.bottleneck.trim() || values.bottleneck.trim().length < 10) {
       nextErrors.bottleneck =
-        'Briefly describe your primary growth bottleneck (at least 10 characters).';
+        'Briefly describe your current bottleneck (at least 10 characters).';
     }
 
     return nextErrors;
@@ -129,8 +150,10 @@ export const ApplicationSection: React.FC = () => {
         },
         body: JSON.stringify({
           nameAndBrand: form.nameAndBrand,
+          businessCategory: form.businessCategory,
+          primaryGoal: form.primaryGoal,
           websiteOrSocial: form.websiteOrSocial,
-          workEmail: form.workEmail,
+          contactInfo: form.contactInfo,
           bottleneck: form.bottleneck,
           companyFax: form.companyFax,
         }),
@@ -186,7 +209,10 @@ export const ApplicationSection: React.FC = () => {
   };
 
   const inputBaseClass =
-    'w-full bg-[#F3F7F4] border rounded-xl px-4 py-3 text-[#0F3D19] text-sm md:text-base placeholder:text-[#2A3F2E]/45 transition-colors duration-150 focus:outline-none focus:border-[#16A34A] focus:bg-white disabled:opacity-60';
+    'w-full bg-[#F3F7F4] border rounded-xl px-4 py-3 text-[#0F3D19] text-sm md:text-base placeholder:text-[#2A3F2E]/45 transition-colors duration-150 focus:outline-none focus:border-[#15803D] focus:bg-white disabled:opacity-60';
+
+  const labelBaseClass =
+    'block text-[11px] font-mono font-medium uppercase tracking-[0.18em] text-[#2A3F2E] mb-2';
 
   return (
     <section
@@ -196,14 +222,14 @@ export const ApplicationSection: React.FC = () => {
       <div className="max-w-5xl mx-auto bg-white border border-[#0F3D19]/12 rounded-3xl p-8 md:p-14 shadow-[0_18px_48px_rgba(15,61,25,0.06)]">
         {/* Featured Philosophy Quote Banner */}
         <div className="pb-10 md:pb-12 border-b border-[#0F3D19]/10 text-center">
-          <blockquote className="text-3xl md:text-5xl font-bold tracking-tight text-[#0F3D19]">
+          <blockquote className="font-sans text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#0F3D19]">
             &ldquo;Grow or{' '}
-            <span className="text-[#16A34A] underline decoration-[#16A34A]/40 decoration-2 underline-offset-8">
+            <span className="text-[#15803D] underline decoration-[#15803D]/35 decoration-2 underline-offset-8">
               die.
             </span>
             &rdquo;
           </blockquote>
-          <cite className="block not-italic font-mono text-xs font-medium tracking-[0.2em] text-[#16A34A] uppercase mt-4">
+          <cite className="block not-italic font-mono text-[11px] font-medium tracking-[0.22em] text-[#15803D] uppercase mt-5">
             — PHIL KNIGHT
           </cite>
         </div>
@@ -215,9 +241,13 @@ export const ApplicationSection: React.FC = () => {
             size="section"
             align="center"
             variant="light"
-            topText="Ready to scale your brand?"
+            topText="Ready to scale?"
             scriptText="APPLY NOW"
           />
+          <p className="max-w-lg mt-6 font-sans font-normal text-sm md:text-base leading-relaxed text-[#2A3F2E]">
+            Tell us what you sell and where you want to go. Both partners review
+            every brand and high-ticket inquiry directly.
+          </p>
         </div>
 
         {/* Minimal Application Form or Confirmation */}
@@ -225,9 +255,9 @@ export const ApplicationSection: React.FC = () => {
           <div
             role="status"
             aria-live="polite"
-            className="mt-10 max-w-2xl mx-auto bg-[#F3F7F4] border border-[#16A34A]/30 rounded-2xl p-8 md:p-10 text-center"
+            className="mt-10 max-w-2xl mx-auto bg-[#F3F7F4] border border-[#15803D]/30 rounded-2xl p-8 md:p-10 text-center"
           >
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#16A34A]/15 text-[#16A34A] mb-5">
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#15803D]/15 text-[#15803D] mb-5">
               {submission.mode === 'sent' ? (
                 <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
               ) : (
@@ -237,7 +267,7 @@ export const ApplicationSection: React.FC = () => {
 
             {submission.mode === 'sent' ? (
               <>
-                <h3 className="text-2xl font-bold tracking-tight text-[#0F3D19]">
+                <h3 className="text-2xl font-semibold tracking-tight text-[#0F3D19]">
                   Application received
                 </h3>
                 <p className="mt-3 text-sm md:text-base text-[#2A3F2E] leading-relaxed">
@@ -251,14 +281,14 @@ export const ApplicationSection: React.FC = () => {
                   </span>
                   . Both partners will reply to{' '}
                   <span className="text-[#0F3D19] font-semibold">
-                    {submission.data.workEmail}
+                    {submission.data.contactInfo}
                   </span>{' '}
                   within 24 hours.
                 </p>
               </>
             ) : (
               <>
-                <h3 className="text-2xl font-bold tracking-tight text-[#0F3D19]">
+                <h3 className="text-2xl font-semibold tracking-tight text-[#0F3D19]">
                   One quick step to send
                 </h3>
                 <p className="mt-3 text-sm md:text-base text-[#2A3F2E] leading-relaxed">
@@ -272,7 +302,7 @@ export const ApplicationSection: React.FC = () => {
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                   <a
                     href={buildMailtoHref(submission.data)}
-                    className="inline-flex items-center gap-2 bg-[#0F3D19] text-white font-semibold text-sm rounded-full px-6 py-3 hover:bg-[#16A34A] transition-colors duration-200 whitespace-nowrap"
+                    className="inline-flex items-center gap-2 bg-[#0F3D19] text-white font-semibold text-sm rounded-full px-6 py-3 hover:bg-[#15803D] transition-colors duration-200 whitespace-nowrap"
                   >
                     <Mail className="w-4 h-4" aria-hidden="true" />
                     <span>Send via Email App</span>
@@ -280,11 +310,11 @@ export const ApplicationSection: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleCopyDetails}
-                    className="inline-flex items-center gap-2 bg-white text-[#0F3D19] border border-[#0F3D19]/20 font-medium text-sm rounded-full px-5 py-3 hover:border-[#16A34A] transition-colors duration-200 cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center gap-2 bg-white text-[#0F3D19] border border-[#0F3D19]/20 font-medium text-sm rounded-full px-5 py-3 hover:border-[#15803D] transition-colors duration-200 cursor-pointer whitespace-nowrap"
                   >
                     {copied ? (
                       <>
-                        <Check className="w-4 h-4 text-[#16A34A]" aria-hidden="true" />
+                        <Check className="w-4 h-4 text-[#15803D]" aria-hidden="true" />
                         <span>Copied</span>
                       </>
                     ) : (
@@ -298,14 +328,18 @@ export const ApplicationSection: React.FC = () => {
               </>
             )}
 
-            <div className="mt-6 pt-6 border-t border-[#0F3D19]/10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-mono text-[#2A3F2E]">
-              <span>SITE: {submission.data.websiteOrSocial}</span>
+            <div className="mt-6 pt-6 border-t border-[#0F3D19]/10 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-mono text-[#2A3F2E]">
+              <span>{submission.data.businessCategory}</span>
+              <span aria-hidden="true">·</span>
+              <span>{submission.data.primaryGoal}</span>
+              <span aria-hidden="true">·</span>
+              <span>{submission.data.websiteOrSocial}</span>
             </div>
             <div className="mt-8">
               <button
                 type="button"
                 onClick={handleReset}
-                className="text-sm font-semibold text-[#16A34A] hover:text-[#0F3D19] transition-colors duration-150 underline underline-offset-4 cursor-pointer"
+                className="text-sm font-semibold text-[#15803D] hover:text-[#0F3D19] transition-colors duration-150 underline underline-offset-4 cursor-pointer"
               >
                 Submit another inquiry
               </button>
@@ -332,13 +366,10 @@ export const ApplicationSection: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {/* Your Name & Brand Name */}
+              {/* Your Name & Company / Brand Name */}
               <div>
-                <label
-                  htmlFor="nameAndBrand"
-                  className="block text-xs font-mono font-medium uppercase tracking-[0.12em] text-[#2A3F2E] mb-2"
-                >
-                  Your Name &amp; Brand Name
+                <label htmlFor="nameAndBrand" className={labelBaseClass}>
+                  Your Name &amp; Company / Brand Name
                 </label>
                 <input
                   id="nameAndBrand"
@@ -361,13 +392,92 @@ export const ApplicationSection: React.FC = () => {
                 )}
               </div>
 
-              {/* Website / Instagram URL */}
+              {/* Business Category */}
               <div>
-                <label
-                  htmlFor="websiteOrSocial"
-                  className="block text-xs font-mono font-medium uppercase tracking-[0.12em] text-[#2A3F2E] mb-2"
-                >
-                  Website / Instagram URL
+                <label htmlFor="businessCategory" className={labelBaseClass}>
+                  Business Category
+                </label>
+                <div className="relative">
+                  <select
+                    id="businessCategory"
+                    name="businessCategory"
+                    disabled={isSubmitting}
+                    value={form.businessCategory}
+                    onChange={(e) => handleChange('businessCategory', e.target.value)}
+                    aria-invalid={Boolean(errors.businessCategory)}
+                    className={`${inputBaseClass} appearance-none pr-10 cursor-pointer ${
+                      form.businessCategory ? 'text-[#0F3D19]' : 'text-[#2A3F2E]/50'
+                    } ${errors.businessCategory ? 'border-[#DC2626]' : 'border-[#0F3D19]/15'}`}
+                  >
+                    <option value="" disabled className="bg-white text-[#2A3F2E]/60">
+                      Select business category
+                    </option>
+                    {BUSINESS_CATEGORIES.map((category) => (
+                      <option
+                        key={category}
+                        value={category}
+                        className="bg-white text-[#0F3D19]"
+                      >
+                        {category}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    className="pointer-events-none w-4 h-4 text-[#2A3F2E] absolute right-3.5 top-1/2 -translate-y-1/2"
+                    aria-hidden="true"
+                  />
+                </div>
+                {errors.businessCategory && (
+                  <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#B91C1C]">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{errors.businessCategory}</span>
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {/* Primary Goal (Toggle Pills) */}
+            <div>
+              <span className={labelBaseClass}>Primary Goal</span>
+              <div
+                role="radiogroup"
+                aria-label="Primary Goal"
+                className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+              >
+                {PRIMARY_GOALS.map((goal) => {
+                  const isActive = form.primaryGoal === goal;
+                  return (
+                    <button
+                      key={goal}
+                      type="button"
+                      role="radio"
+                      aria-checked={isActive}
+                      disabled={isSubmitting}
+                      onClick={() => handleChange('primaryGoal', goal)}
+                      className={`text-sm font-medium rounded-xl px-4 py-3 border text-left transition-all duration-150 cursor-pointer disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] ${
+                        isActive
+                          ? 'bg-[#0F3D19] text-white border-[#0F3D19] shadow-sm'
+                          : 'bg-[#F3F7F4] text-[#0F3D19] border-[#0F3D19]/15 hover:border-[#15803D]/50 hover:bg-white'
+                      }`}
+                    >
+                      {goal}
+                    </button>
+                  );
+                })}
+              </div>
+              {errors.primaryGoal && (
+                <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#B91C1C]">
+                  <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{errors.primaryGoal}</span>
+                </p>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {/* Website / Instagram / Page Link */}
+              <div>
+                <label htmlFor="websiteOrSocial" className={labelBaseClass}>
+                  Website / Instagram / Page Link
                 </label>
                 <input
                   id="websiteOrSocial"
@@ -376,7 +486,7 @@ export const ApplicationSection: React.FC = () => {
                   disabled={isSubmitting}
                   value={form.websiteOrSocial}
                   onChange={(e) => handleChange('websiteOrSocial', e.target.value)}
-                  placeholder="northboundgoods.com or @northbound"
+                  placeholder="yourbrand.com or @handle"
                   aria-invalid={Boolean(errors.websiteOrSocial)}
                   className={`${inputBaseClass} ${
                     errors.websiteOrSocial ? 'border-[#DC2626]' : 'border-[#0F3D19]/15'
@@ -389,44 +499,38 @@ export const ApplicationSection: React.FC = () => {
                   </p>
                 )}
               </div>
+
+              {/* Work Email / WhatsApp Number */}
+              <div>
+                <label htmlFor="contactInfo" className={labelBaseClass}>
+                  Work Email / WhatsApp Number
+                </label>
+                <input
+                  id="contactInfo"
+                  name="contactInfo"
+                  type="text"
+                  disabled={isSubmitting}
+                  value={form.contactInfo}
+                  onChange={(e) => handleChange('contactInfo', e.target.value)}
+                  placeholder="name@company.com or +91 98765 43210"
+                  aria-invalid={Boolean(errors.contactInfo)}
+                  className={`${inputBaseClass} ${
+                    errors.contactInfo ? 'border-[#DC2626]' : 'border-[#0F3D19]/15'
+                  }`}
+                />
+                {errors.contactInfo && (
+                  <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#B91C1C]">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{errors.contactInfo}</span>
+                  </p>
+                )}
+              </div>
             </div>
 
-            {/* Work Email */}
+            {/* Current Bottleneck */}
             <div>
-              <label
-                htmlFor="workEmail"
-                className="block text-xs font-mono font-medium uppercase tracking-[0.12em] text-[#2A3F2E] mb-2"
-              >
-                Work Email
-              </label>
-              <input
-                id="workEmail"
-                name="workEmail"
-                type="email"
-                disabled={isSubmitting}
-                value={form.workEmail}
-                onChange={(e) => handleChange('workEmail', e.target.value)}
-                placeholder="alex@northboundgoods.com"
-                aria-invalid={Boolean(errors.workEmail)}
-                className={`${inputBaseClass} ${
-                  errors.workEmail ? 'border-[#DC2626]' : 'border-[#0F3D19]/15'
-                }`}
-              />
-              {errors.workEmail && (
-                <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#B91C1C]">
-                  <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>{errors.workEmail}</span>
-                </p>
-              )}
-            </div>
-
-            {/* Biggest Growth Bottleneck */}
-            <div>
-              <label
-                htmlFor="bottleneck"
-                className="block text-xs font-mono font-medium uppercase tracking-[0.12em] text-[#2A3F2E] mb-2"
-              >
-                Biggest Growth Bottleneck
+              <label htmlFor="bottleneck" className={labelBaseClass}>
+                Current Bottleneck
               </label>
               <textarea
                 id="bottleneck"
@@ -435,7 +539,7 @@ export const ApplicationSection: React.FC = () => {
                 disabled={isSubmitting}
                 value={form.bottleneck}
                 onChange={(e) => handleChange('bottleneck', e.target.value)}
-                placeholder="Tell us what is holding back profitable scale right now (creative fatigue, rising CAC, landing page conversion, attribution)..."
+                placeholder="Tell us what is holding back profitable orders or qualified leads right now..."
                 aria-invalid={Boolean(errors.bottleneck)}
                 className={`${inputBaseClass} resize-y min-h-[112px] ${
                   errors.bottleneck ? 'border-[#DC2626]' : 'border-[#0F3D19]/15'
@@ -471,7 +575,7 @@ export const ApplicationSection: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="group w-full bg-[#0F3D19] text-white font-semibold text-base rounded-full py-3.5 px-6 inline-flex items-center justify-center gap-2 hover:bg-[#16A34A] transition-colors duration-200 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+                className="group w-full bg-[#0F3D19] text-white font-semibold text-base rounded-full py-3.5 px-6 inline-flex items-center justify-center gap-2 hover:bg-[#15803D] transition-colors duration-200 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
               >
                 {isSubmitting ? (
                   <>

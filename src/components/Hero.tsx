@@ -15,26 +15,26 @@ export const Hero: React.FC = () => {
 
       <div className="relative z-10 max-w-6xl w-full mx-auto flex flex-col items-start text-left">
         {/* Eyebrow Pill */}
-        <div className="inline-flex items-center border border-white/20 bg-white/10 text-[#E2F0E5] font-mono text-xs tracking-[0.15em] uppercase px-4 py-1.5 rounded-full mb-8">
-          DTC BRAND SCALING PARTNERS
+        <div className="inline-flex items-center border border-white/20 bg-white/10 text-[#E2F0E5] font-mono text-[11px] font-medium tracking-[0.22em] uppercase px-4 py-1.5 rounded-full mb-4">
+          FOR BRANDS &amp; HIGH-TICKET BUSINESSES
         </div>
 
-        {/* Dual-Tone Italiana Editorial Hero Headline */}
+        {/* Dual-Layer Editorial Hero Headline */}
         <DualLayerHeadline
           as="h1"
           size="hero"
           align="left"
           variant="dark"
-          topFont="serif"
-          scriptFont="serif"
+          secondFont="sans"
           topText="Scale with precision,"
           scriptText="NOT GUESSWORK."
         />
 
         {/* Subheadline */}
-        <p className="max-w-[560px] mt-7 text-base md:text-lg leading-relaxed text-[#E2F0E5]">
-          We help ambitious brands turn creative, full-funnel paid acquisition,
-          and real-time profit data into compounding revenue.
+        <p className="max-w-xl mt-6 font-sans font-normal text-base md:text-lg leading-relaxed text-[#E2F0E5]">
+          We help consumer brands scale profitable orders—and high-ticket
+          businesses like real estate and wholesale suppliers generate
+          consistent, qualified leads.
         </p>
 
         {/* Primary & Secondary Actions */}
@@ -61,12 +61,12 @@ export const Hero: React.FC = () => {
         </div>
 
         {/* Understated 1-Line Micro-Proof Strip */}
-        <div className="mt-10 flex flex-wrap items-center justify-start gap-x-3 gap-y-1.5 text-xs font-mono tracking-wider text-white/75 uppercase">
-          <span>Meta Ads Specialists</span>
+        <div className="mt-10 flex flex-wrap items-center justify-start gap-x-3 gap-y-1.5 text-[11px] font-mono tracking-[0.16em] text-white/75 uppercase">
+          <span>Brand Scaling</span>
           <span aria-hidden="true">•</span>
-          <span>Strategic Ad Creatives</span>
+          <span>Real Estate Leads</span>
           <span aria-hidden="true">•</span>
-          <span>Full-Funnel Scaling</span>
+          <span>Wholesale &amp; High-Ticket Funnels</span>
         </div>
       </div>
     </section>

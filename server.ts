@@ -12,11 +12,24 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
 const RECIPIENT_EMAIL =
-  process.env.APPLICATION_TO_EMAIL?.trim() || 'rohitscales01@gmail.com';
+  process.env.APPLICATION_TO_EMAIL?.trim() || 'rohitchaudhari09091@gmail.com';
 
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_REGEX = /^[+\d][\d\s().-]{6,22}$/;
+
+const ALLOWED_CATEGORIES = new Set([
+  'Brand / E-Commerce',
+  'Real Estate',
+  'Wholesale Supplier / B2B',
+  'Other High-Ticket Business',
+]);
+
+const ALLOWED_GOALS = new Set([
+  'Scale Brand Sales & Orders',
+  'Generate High-Ticket Qualified Leads',
+]);
 
 interface RateLimitEntry {
   count: number;
@@ -28,7 +41,6 @@ const rateLimitStore = new Map<string, RateLimitEntry>();
 function isRateLimited(clientKey: string): boolean {
   const now = Date.now();
 
-  // Opportunistic cleanup so memory stays bounded
   if (rateLimitStore.size > 500) {
     for (const [key, entry] of rateLimitStore.entries()) {
       if (entry.resetAt <= now) {
@@ -69,8 +81,10 @@ function escapeHtml(value: string): string {
 
 interface ApplicationPayload {
   nameAndBrand: string;
+  businessCategory: string;
+  primaryGoal: string;
   websiteOrSocial: string;
-  workEmail: string;
+  contactInfo: string;
   bottleneck: string;
 }
 
@@ -79,25 +93,29 @@ function buildEmailContent(payload: ApplicationPayload): {
   text: string;
   html: string;
 } {
-  const safeSubjectName = stripHeaderControls(payload.nameAndBrand).slice(0, 80);
+  const safeSubjectName = stripHeaderControls(payload.nameAndBrand).slice(0, 70);
   const subject = `New Scalehouse Application — ${safeSubjectName}`;
   const submittedAt = new Date().toISOString();
 
   const text = [
     'New Scalehouse Application',
     '--------------------------',
-    `Name & Brand: ${payload.nameAndBrand}`,
-    `Website / Instagram: ${payload.websiteOrSocial}`,
-    `Work Email: ${payload.workEmail}`,
+    `Name & Company / Brand: ${payload.nameAndBrand}`,
+    `Business Category: ${payload.businessCategory}`,
+    `Primary Goal: ${payload.primaryGoal}`,
+    `Website / Instagram / Page: ${payload.websiteOrSocial}`,
+    `Work Email / WhatsApp: ${payload.contactInfo}`,
     `Submitted At (UTC): ${submittedAt}`,
     '',
-    'Biggest Growth Bottleneck:',
+    'Current Bottleneck:',
     payload.bottleneck,
   ].join('\n');
 
   const safeName = escapeHtml(payload.nameAndBrand);
+  const safeCategory = escapeHtml(payload.businessCategory);
+  const safeGoal = escapeHtml(payload.primaryGoal);
   const safeSite = escapeHtml(payload.websiteOrSocial);
-  const safeEmail = escapeHtml(payload.workEmail);
+  const safeContact = escapeHtml(payload.contactInfo);
   const safeBottleneck = escapeHtml(payload.bottleneck).replaceAll('\n', '<br />');
   const safeTimestamp = escapeHtml(submittedAt);
 
@@ -105,18 +123,26 @@ function buildEmailContent(payload: ApplicationPayload): {
 <html>
   <body style="margin:0;padding:24px;background-color:#F7FAF8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0F3D19;">
     <div style="max-width:600px;margin:0 auto;background:#FFFFFF;border:1px solid #D9E5DC;border-radius:16px;padding:28px;">
-      <p style="margin:0 0 8px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#16A34A;font-weight:700;">
+      <p style="margin:0 0 8px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#15803D;font-weight:700;">
         New Scalehouse Application
       </p>
       <h1 style="margin:0 0 20px;font-size:22px;color:#0F3D19;">${safeName}</h1>
       <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">
         <tr>
-          <td style="padding:10px 0;border-bottom:1px solid #E8EFEA;font-size:13px;color:#4B6350;width:160px;">Website / Instagram</td>
+          <td style="padding:10px 0;border-bottom:1px solid #E8EFEA;font-size:13px;color:#4B6350;width:185px;">Business Category</td>
+          <td style="padding:10px 0;border-bottom:1px solid #E8EFEA;font-size:14px;color:#0F3D19;font-weight:600;">${safeCategory}</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 0;border-bottom:1px solid #E8EFEA;font-size:13px;color:#4B6350;">Primary Goal</td>
+          <td style="padding:10px 0;border-bottom:1px solid #E8EFEA;font-size:14px;color:#15803D;font-weight:600;">${safeGoal}</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 0;border-bottom:1px solid #E8EFEA;font-size:13px;color:#4B6350;">Website / Social Link</td>
           <td style="padding:10px 0;border-bottom:1px solid #E8EFEA;font-size:14px;color:#0F3D19;font-weight:600;">${safeSite}</td>
         </tr>
         <tr>
-          <td style="padding:10px 0;border-bottom:1px solid #E8EFEA;font-size:13px;color:#4B6350;">Work Email</td>
-          <td style="padding:10px 0;border-bottom:1px solid #E8EFEA;font-size:14px;color:#0F3D19;font-weight:600;">${safeEmail}</td>
+          <td style="padding:10px 0;border-bottom:1px solid #E8EFEA;font-size:13px;color:#4B6350;">Work Email / WhatsApp</td>
+          <td style="padding:10px 0;border-bottom:1px solid #E8EFEA;font-size:14px;color:#0F3D19;font-weight:600;">${safeContact}</td>
         </tr>
         <tr>
           <td style="padding:10px 0;border-bottom:1px solid #E8EFEA;font-size:13px;color:#4B6350;">Submitted At (UTC)</td>
@@ -124,7 +150,7 @@ function buildEmailContent(payload: ApplicationPayload): {
         </tr>
       </table>
       <p style="margin:0 0 8px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#4B6350;font-weight:600;">
-        Biggest Growth Bottleneck
+        Current Bottleneck
       </p>
       <div style="background:#F3F7F4;border:1px solid #DDE7DF;border-radius:10px;padding:14px;font-size:14px;line-height:1.6;color:#0F3D19;">
         ${safeBottleneck}
@@ -146,7 +172,10 @@ function isEmailConfigured(): boolean {
 
 async function sendApplicationEmail(payload: ApplicationPayload): Promise<void> {
   const { subject, text, html } = buildEmailContent(payload);
-  const replyTo = stripHeaderControls(payload.workEmail);
+  const contactCandidate = stripHeaderControls(payload.contactInfo);
+  const replyTo = EMAIL_REGEX.test(contactCandidate)
+    ? contactCandidate
+    : undefined;
 
   const smtpUser = process.env.SMTP_USER?.trim();
   const smtpPass = process.env.SMTP_PASS?.trim();
@@ -168,7 +197,7 @@ async function sendApplicationEmail(payload: ApplicationPayload): Promise<void> 
     await transporter.sendMail({
       from: `Scalehouse Applications <${smtpUser}>`,
       to: RECIPIENT_EMAIL,
-      replyTo,
+      ...(replyTo ? { replyTo } : {}),
       subject,
       text,
       html,
@@ -189,7 +218,7 @@ async function sendApplicationEmail(payload: ApplicationPayload): Promise<void> 
       body: JSON.stringify({
         from: fromAddress,
         to: [RECIPIENT_EMAIL],
-        reply_to: replyTo,
+        ...(replyTo ? { reply_to: replyTo } : {}),
         subject,
         text,
         html,
@@ -210,6 +239,10 @@ async function startServer(): Promise<void> {
   app.set('trust proxy', 1);
   app.disable('x-powered-by');
   app.use(express.json({ limit: '16kb' }));
+
+  app.get('/api/apply/status', (_req: Request, res: Response) => {
+    res.status(200).json({ configured: isEmailConfigured() });
+  });
 
   app.post('/api/apply', async (req: Request, res: Response) => {
     const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
@@ -238,17 +271,41 @@ async function startServer(): Promise<void> {
 
     const nameAndBrand =
       typeof body.nameAndBrand === 'string' ? stripHeaderControls(body.nameAndBrand) : '';
+    const businessCategory =
+      typeof body.businessCategory === 'string' ? body.businessCategory.trim() : '';
+    const primaryGoal =
+      typeof body.primaryGoal === 'string' ? body.primaryGoal.trim() : '';
     const websiteOrSocial =
       typeof body.websiteOrSocial === 'string' ? body.websiteOrSocial.trim() : '';
-    const workEmail =
-      typeof body.workEmail === 'string' ? stripHeaderControls(body.workEmail) : '';
+    const contactInfo =
+      typeof body.contactInfo === 'string'
+        ? stripHeaderControls(body.contactInfo)
+        : typeof body.workEmail === 'string'
+          ? stripHeaderControls(body.workEmail)
+          : '';
     const bottleneck =
       typeof body.bottleneck === 'string' ? body.bottleneck.trim() : '';
 
     if (!nameAndBrand || nameAndBrand.length > 120) {
       res.status(400).json({
         ok: false,
-        error: 'Please enter your name and brand name (under 120 characters).',
+        error: 'Please enter your name and company or brand name (under 120 characters).',
+      });
+      return;
+    }
+
+    if (!ALLOWED_CATEGORIES.has(businessCategory)) {
+      res.status(400).json({
+        ok: false,
+        error: 'Please select a valid business category.',
+      });
+      return;
+    }
+
+    if (!ALLOWED_GOALS.has(primaryGoal)) {
+      res.status(400).json({
+        ok: false,
+        error: 'Please select your primary growth goal.',
       });
       return;
     }
@@ -256,15 +313,19 @@ async function startServer(): Promise<void> {
     if (!websiteOrSocial || websiteOrSocial.length > 200) {
       res.status(400).json({
         ok: false,
-        error: 'Please share your website or Instagram URL.',
+        error: 'Please share your website, Instagram, or page link.',
       });
       return;
     }
 
-    if (!workEmail || workEmail.length > 180 || !EMAIL_REGEX.test(workEmail)) {
+    if (
+      !contactInfo ||
+      contactInfo.length > 180 ||
+      (!EMAIL_REGEX.test(contactInfo) && !PHONE_REGEX.test(contactInfo))
+    ) {
       res.status(400).json({
         ok: false,
-        error: 'Please enter a valid work email address.',
+        error: 'Please enter a valid work email address or WhatsApp number.',
       });
       return;
     }
@@ -272,7 +333,7 @@ async function startServer(): Promise<void> {
     if (bottleneck.length < 10 || bottleneck.length > 2000) {
       res.status(400).json({
         ok: false,
-        error: 'Please describe your growth bottleneck (10 to 2000 characters).',
+        error: 'Please describe your current bottleneck (10 to 2000 characters).',
       });
       return;
     }
@@ -291,8 +352,10 @@ async function startServer(): Promise<void> {
     try {
       await sendApplicationEmail({
         nameAndBrand,
+        businessCategory,
+        primaryGoal,
         websiteOrSocial,
-        workEmail,
+        contactInfo,
         bottleneck,
       });
 

@@ -24,10 +24,10 @@ export const About: React.FC = () => {
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-white">
-                  <span className="font-mono text-xs tracking-[0.16em] text-[#4ADE80] uppercase">
+                  <span className="font-mono text-[11px] tracking-[0.22em] text-[#4ADE80] uppercase">
                     Co-Founders
                   </span>
-                  <span className="mt-2 text-lg font-bold">
+                  <span className="mt-2 text-lg font-semibold">
                     Himnesh Yadav &amp; Rohit Chaudhari
                   </span>
                 </div>
@@ -36,7 +36,7 @@ export const About: React.FC = () => {
 
             {/* Bottom-right overlapping tilted dark forest badge */}
             <div className="absolute -bottom-5 right-3 sm:-right-4 z-20 rotate-2 bg-[#0F3D19] border border-[#0F3D19]/20 rounded-xl px-4 py-2.5 shadow-xl max-w-[calc(100%-1.5rem)]">
-              <div className="font-mono text-[11px] tracking-[0.18em] text-[#4ADE80] uppercase">
+              <div className="font-mono text-[10px] tracking-[0.2em] text-[#4ADE80] uppercase">
                 FOUNDED BY
               </div>
               <div className="text-sm font-semibold text-white mt-0.5 leading-snug">
@@ -48,7 +48,7 @@ export const About: React.FC = () => {
 
         {/* Right Column: Editorial Copy */}
         <div className="lg:col-span-7">
-          <div className="font-mono text-xs font-medium tracking-[0.18em] text-[#16A34A] mb-5">
+          <div className="font-mono text-[11px] font-medium tracking-[0.22em] uppercase text-[#15803D] mb-4">
             [ ABOUT US ]
           </div>
 
@@ -61,7 +61,7 @@ export const About: React.FC = () => {
             scriptText="COMPOUNDING GROWTH."
           />
 
-          <div className="mt-7 space-y-5 text-base md:text-[17px] leading-relaxed text-[#2A3F2E] max-w-xl">
+          <div className="mt-6 space-y-5 font-sans font-normal text-base md:text-[17px] leading-relaxed text-[#2A3F2E] max-w-xl">
             <p>
               Scalehouse is led directly by{' '}
               <strong className="font-semibold text-[#0F3D19]">
@@ -71,23 +71,22 @@ export const About: React.FC = () => {
               <strong className="font-semibold text-[#0F3D19]">
                 Rohit Chaudhari
               </strong>
-              —two hands-on performance operators specialized in scaling DTC and
-              modern brands through advanced Meta Ads execution and
-              high-converting strategic ad creatives.
+              —performance operators specialized in advanced Meta Ads and
+              strategic ad creatives for both scaling brands and high-ticket
+              lead generation.
             </p>
             <p>
-              We don&apos;t separate media buying from creative or conversion.
-              From thumb-stopping hooks and full-funnel ad architecture to
-              landing page optimization, social presence, and strict profit
-              tracking—we build systems engineered to turn ad spend into
-              predictable net revenue.
+              Whether you&apos;re selling products online or closing high-value
+              deals in real estate and wholesale supply, we replace scattered
+              marketing with one engineered pipeline built for net profit and
+              qualified buyer intent.
             </p>
           </div>
 
           <div className="mt-8">
             <a
               href="#apply"
-              className="group inline-flex items-center gap-2 text-[#16A34A] font-semibold text-base hover:text-[#0F3D19] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
+              className="group inline-flex items-center gap-2 text-[#15803D] font-semibold text-base hover:text-[#0F3D19] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
             >
               <span>Apply to work with us</span>
               <span

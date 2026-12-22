@@ -7,8 +7,7 @@ interface DualLayerHeadlineProps {
   as?: 'h1' | 'h2';
   size?: 'hero' | 'section';
   variant?: 'dark' | 'light';
-  topFont?: 'sans' | 'serif';
-  scriptFont?: 'script' | 'serif';
+  secondFont?: 'script' | 'sans';
   className?: string;
 }
 
@@ -19,60 +18,46 @@ export const DualLayerHeadline: React.FC<DualLayerHeadlineProps> = ({
   as = 'h2',
   size = 'section',
   variant = 'dark',
-  topFont = 'sans',
-  scriptFont = 'script',
+  secondFont = 'script',
   className = '',
 }) => {
   const Tag = as;
 
-  const topSizeClasses =
+  const baseSizeClasses =
     size === 'hero'
-      ? topFont === 'serif'
-        ? 'text-[2.65rem] sm:text-[3.5rem] md:text-[4.35rem] lg:text-[5rem]'
-        : 'text-[2.35rem] sm:text-5xl md:text-6xl lg:text-[4.25rem]'
-      : 'text-3xl sm:text-4xl md:text-5xl';
+      ? 'text-5xl sm:text-6xl md:text-[4.5rem]'
+      : 'text-4xl sm:text-5xl md:text-6xl';
 
   const secondSizeClasses =
-    size === 'hero'
-      ? scriptFont === 'serif'
-        ? 'text-[2.65rem] sm:text-[3.5rem] md:text-[4.35rem] lg:text-[5rem]'
-        : 'text-[2.65rem] sm:text-[3.5rem] md:text-[4.25rem] lg:text-[4.85rem]'
-      : 'text-[2.25rem] sm:text-[2.85rem] md:text-[3.5rem]';
+    secondFont === 'sans'
+      ? baseSizeClasses
+      : size === 'hero'
+        ? 'text-[1.75rem] sm:text-[2.15rem] md:text-[2.65rem]'
+        : 'text-2xl sm:text-3xl md:text-[2.35rem]';
+
+  const secondTypographyClasses =
+    secondFont === 'sans'
+      ? 'font-sans font-semibold tracking-[-0.035em] leading-[1.06] mt-0.5'
+      : 'font-script font-normal tracking-[0.04em] -rotate-2 -mt-1 md:-mt-2 leading-[1.05]';
 
   const alignClasses =
-    align === 'center' ? 'items-center text-center' : 'items-start text-left';
+    align === 'center' ? 'items-center text-center mx-auto' : 'items-start text-left';
 
   const topColorClass = variant === 'light' ? 'text-[#0F3D19]' : 'text-white';
-  const topTypographyClass =
-    topFont === 'serif'
-      ? 'font-serif-display font-normal tracking-[-0.01em] leading-[1.06]'
-      : 'font-sans font-extrabold tracking-[-0.03em] leading-[1.02]';
-
-  const secondTypographyClass =
-    scriptFont === 'serif'
-      ? 'font-serif-display font-normal tracking-[-0.01em] leading-[1.04] mt-1'
-      : `font-script font-bold -rotate-2 ${
-          topFont === 'serif' ? '-mt-2 md:-mt-4' : '-mt-3 md:-mt-5'
-        } leading-[0.95] tracking-[-0.01em]`;
-
-  const secondColorClass =
-    variant === 'light'
-      ? 'text-[#16A34A] drop-shadow-[0_2px_6px_rgba(247,250,248,0.9)]'
-      : scriptFont === 'serif'
-        ? 'text-[#4ADE80]'
-        : 'text-[#4ADE80] drop-shadow-[0_3px_12px_rgba(10,41,17,0.7)]';
+  const scriptColorClass =
+    variant === 'light' ? 'text-[#15803D]' : 'text-[#4ADE80]';
 
   return (
     <Tag
-      className={`flex flex-col ${alignClasses} [text-wrap:balance] ${className}`}
+      className={`flex flex-col max-w-3xl ${alignClasses} [text-wrap:balance] ${className}`}
     >
       <span
-        className={`block ${topTypographyClass} ${topColorClass} ${topSizeClasses}`}
+        className={`block font-sans font-semibold tracking-[-0.035em] leading-[1.06] ${topColorClass} ${baseSizeClasses}`}
       >
         {topText}
       </span>
       <span
-        className={`relative z-10 inline-block ${secondTypographyClass} ${secondColorClass} ${secondSizeClasses}`}
+        className={`relative z-10 inline-block ${secondTypographyClasses} ${scriptColorClass} ${secondSizeClasses}`}
       >
         {scriptText}
       </span>
