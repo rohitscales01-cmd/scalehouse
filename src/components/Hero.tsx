@@ -1,5 +1,6 @@
 import React from 'react';
 import { DualLayerHeadline } from './DualLayerHeadline';
+import { HeroSilkWaves } from './HeroSilkWaves';
 
 export const Hero: React.FC = () => {
   return (
@@ -11,6 +12,19 @@ export const Hero: React.FC = () => {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_62%_54%_at_35%_45%,rgba(26,97,41,0.75)_0%,rgba(19,74,31,0.35)_45%,rgba(15,61,25,0)_78%)]"
+      />
+
+      {/* Subtle flowing silk/flag wave ribbons drifting in slow wind */}
+      <HeroSilkWaves />
+
+      {/* Warm golden-yellow ambient glow tucked behind the main headline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[2%] sm:left-[4%] lg:left-[6%] top-[20%] md:top-[16%] w-[min(740px,96vw)] h-[380px] md:h-[460px] rounded-full blur-[100px] bg-[radial-gradient(ellipse_at_center,rgba(250,204,21,0.24)_0%,rgba(234,179,8,0.12)_42%,rgba(250,204,21,0)_74%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[4%] sm:left-[6%] lg:left-[10%] top-[28%] md:top-[26%] w-[min(460px,80vw)] h-[210px] md:h-[250px] rounded-full blur-[64px] bg-[radial-gradient(ellipse_at_center,rgba(253,224,71,0.22)_0%,rgba(250,204,21,0.08)_50%,rgba(250,204,21,0)_78%)]"
       />
 
       <div className="relative z-10 max-w-6xl w-full mx-auto flex flex-col items-start text-left">
