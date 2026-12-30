@@ -245,8 +245,8 @@ export const ApplicationSection: React.FC = () => {
             scriptText="APPLY NOW"
           />
           <p className="max-w-lg mt-6 font-sans font-normal text-sm md:text-base leading-relaxed text-[#2A3F2E]">
-            Tell us what you sell and where you want to go. Both partners review
-            every brand and high-ticket inquiry directly.
+            Tell us what you sell and where you want to go. Rohit Chaudhari
+            reviews every brand and high-ticket inquiry directly.
           </p>
         </div>
 
@@ -279,7 +279,7 @@ export const ApplicationSection: React.FC = () => {
                   <span className="text-[#0F3D19] font-semibold">
                     {RECIPIENT_EMAIL}
                   </span>
-                  . Both partners will reply to{' '}
+                  . Rohit Chaudhari will reply to{' '}
                   <span className="text-[#0F3D19] font-semibold">
                     {submission.data.contactInfo}
                   </span>{' '}

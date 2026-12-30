@@ -10,14 +10,14 @@ export const About: React.FC = () => {
       className="reveal-section bg-[#F7FAF8] text-[#2A3F2E] py-24 md:py-32 px-6"
     >
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        {/* Left Column: Founders Cutout Portrait Frame */}
+        {/* Left Column: Founder Cutout Portrait Frame */}
         <div className="lg:col-span-5">
           <div className="relative rounded-2xl border border-[#0F3D19]/12 bg-[#EDF4EF] p-2.5 shadow-[0_14px_38px_rgba(15,61,25,0.08)]">
             <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-[#175B43]">
               {!imgError ? (
                 <img
-                  src="/assets/aistudio/scale-shorter-person-up_4ddec974.webp"
-                  alt="Scalehouse co-founders Himnesh Yadav and Rohit Chaudhari"
+                  src="/assets/aistudio/center-him_6358c08c.webp"
+                  alt="Scalehouse founder Rohit Chaudhari"
                   referrerPolicy="no-referrer"
                   onError={() => setImgError(true)}
                   className="w-full h-full object-cover object-top block"
@@ -25,10 +25,10 @@ export const About: React.FC = () => {
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-white">
                   <span className="font-mono text-[11px] tracking-[0.22em] text-[#4ADE80] uppercase">
-                    Co-Founders
+                    Founder
                   </span>
                   <span className="mt-2 text-lg font-semibold">
-                    Himnesh Yadav &amp; Rohit Chaudhari
+                    Rohit Chaudhari
                   </span>
                 </div>
               )}
@@ -40,7 +40,7 @@ export const About: React.FC = () => {
                 FOUNDED BY
               </div>
               <div className="text-sm font-semibold text-white mt-0.5 leading-snug">
-                Himnesh Yadav &amp; Rohit Chaudhari
+                Rohit Chaudhari
               </div>
             </div>
           </div>
@@ -57,7 +57,7 @@ export const About: React.FC = () => {
             size="section"
             align="left"
             variant="light"
-            topText="Two partners obsessed with"
+            topText="Built for brands obsessed with"
             scriptText="COMPOUNDING GROWTH."
           />
 
@@ -65,13 +65,9 @@ export const About: React.FC = () => {
             <p>
               Scalehouse is led directly by{' '}
               <strong className="font-semibold text-[#0F3D19]">
-                Himnesh Yadav
-              </strong>{' '}
-              and{' '}
-              <strong className="font-semibold text-[#0F3D19]">
                 Rohit Chaudhari
               </strong>
-              —performance operators specialized in advanced Meta Ads and
+              —a performance operator specialized in advanced Meta Ads and
               strategic ad creatives for both scaling brands and high-ticket
               lead generation.
             </p>
