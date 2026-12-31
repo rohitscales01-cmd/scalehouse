@@ -33,13 +33,14 @@ export const Hero: React.FC = () => {
           FOR BRANDS &amp; HIGH-TICKET BUSINESSES
         </div>
 
-        {/* Dual-Layer Editorial Hero Headline */}
+        {/* Dual-Layer Editorial Hero Headline with Kinetic Word Reveal */}
         <DualLayerHeadline
           as="h1"
           size="hero"
           align="left"
           variant="dark"
           secondFont="sans"
+          animateWords
           topText="Scale with precision,"
           scriptText="NOT GUESSWORK."
         />
