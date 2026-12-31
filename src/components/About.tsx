@@ -36,7 +36,7 @@ export const About: React.FC = () => {
 
             {/* Bottom-right overlapping tilted dark forest badge */}
             <div className="absolute -bottom-5 right-3 sm:-right-4 z-20 rotate-2 bg-[#0F3D19] border border-[#0F3D19]/20 rounded-xl px-4 py-2.5 shadow-xl max-w-[calc(100%-1.5rem)]">
-              <div className="font-mono text-[10px] tracking-[0.2em] text-[#4ADE80] uppercase">
+              <div className="font-mono text-[10px] tracking-[0.2em] text-[#FB923C] uppercase">
                 FOUNDED BY
               </div>
               <div className="text-sm font-semibold text-white mt-0.5 leading-snug">
@@ -82,7 +82,7 @@ export const About: React.FC = () => {
           <div className="mt-8">
             <a
               href="#apply"
-              className="group inline-flex items-center gap-2 text-[#15803D] font-semibold text-base hover:text-[#0F3D19] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
+              className="group inline-flex items-center gap-2 text-[#EA580C] font-semibold text-base hover:text-[#0F3D19] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
             >
               <span>Apply to work with us</span>
               <span

@@ -62,7 +62,7 @@ export const Navbar: React.FC = () => {
         <div className="shrink-0">
           <a
             href="#apply"
-            className="inline-flex items-center justify-center bg-white text-[#0F3D19] text-sm font-semibold rounded-full px-5 md:px-6 py-2.5 hover:bg-[#4ADE80] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4ADE80] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F3D19]"
+            className="inline-flex items-center justify-center bg-[#F97316] text-white text-sm font-semibold rounded-full px-5 md:px-6 py-2.5 hover:bg-[#EA580C] transition-colors duration-200 whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(249,115,22,0.24)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FB923C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F3D19]"
           >
             Get in touch
           </a>

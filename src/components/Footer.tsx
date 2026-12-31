@@ -21,7 +21,7 @@ export const Footer: React.FC = () => {
           </span>
           <a
             href="mailto:hello@scalehouse.agency"
-            className="font-mono text-xs text-[#4ADE80] hover:text-white transition-colors duration-150 whitespace-nowrap"
+            className="font-mono text-xs text-[#4ADE80] hover:text-[#FB923C] transition-colors duration-150 whitespace-nowrap"
           >
             hello@scalehouse.agency
           </a>

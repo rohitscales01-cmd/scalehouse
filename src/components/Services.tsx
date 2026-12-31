@@ -138,13 +138,13 @@ export const Services: React.FC = () => {
           >
             <div
               title="Instagram Growth & Ads"
-              className="w-12 h-12 rounded-xl bg-white border border-white/80 shadow-[0_8px_24px_rgba(6,28,11,0.2)] flex items-center justify-center text-[#0F3D19] hover:text-[#15803D] hover:-translate-y-0.5 transition-all duration-200"
+              className="w-12 h-12 rounded-xl bg-white border border-white/80 shadow-[0_8px_24px_rgba(6,28,11,0.2)] flex items-center justify-center text-[#0F3D19] hover:text-[#EA580C] hover:-translate-y-0.5 transition-all duration-200"
             >
               <InstagramBadgeIcon />
             </div>
             <div
               title="Facebook Ads & Scaling"
-              className="w-12 h-12 rounded-xl bg-white border border-white/80 shadow-[0_8px_24px_rgba(6,28,11,0.2)] flex items-center justify-center text-[#0F3D19] hover:text-[#15803D] hover:-translate-y-0.5 transition-all duration-200"
+              className="w-12 h-12 rounded-xl bg-white border border-white/80 shadow-[0_8px_24px_rgba(6,28,11,0.2)] flex items-center justify-center text-[#0F3D19] hover:text-[#EA580C] hover:-translate-y-0.5 transition-all duration-200"
             >
               <FacebookBadgeIcon />
             </div>
@@ -159,7 +159,7 @@ export const Services: React.FC = () => {
               className="bg-white border border-[#0F3D19]/10 rounded-2xl p-6 md:p-7 flex flex-col justify-between shadow-[0_12px_32px_rgba(6,28,11,0.16)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_44px_rgba(6,28,11,0.24)]"
             >
               <div>
-                <div className="font-mono text-[11px] font-medium tracking-[0.18em] text-[#15803D] tabular-nums">
+                <div className="font-mono text-[11px] font-medium tracking-[0.18em] text-[#EA580C] tabular-nums">
                   {service.index}
                 </div>
 
@@ -185,9 +185,9 @@ export const Services: React.FC = () => {
             {TRACKS.map((track) => (
               <div
                 key={track.label}
-                className="rounded-2xl border border-white/15 bg-white/[0.06] backdrop-blur-sm p-6 md:p-8 transition-colors duration-200 hover:border-[#4ADE80]/45 hover:bg-white/[0.09]"
+                className="rounded-2xl border border-white/15 bg-white/[0.06] backdrop-blur-sm p-6 md:p-8 transition-colors duration-200 hover:border-[#F97316]/55 hover:bg-white/[0.09]"
               >
-                <div className="font-mono text-[11px] font-medium tracking-[0.22em] text-[#4ADE80] uppercase">
+                <div className="font-mono text-[11px] font-medium tracking-[0.22em] text-[#FB923C] uppercase">
                   {track.label}
                 </div>
                 <h3 className="mt-2.5 text-2xl font-semibold tracking-tight text-white">

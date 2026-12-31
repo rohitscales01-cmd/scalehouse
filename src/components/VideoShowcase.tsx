@@ -98,16 +98,16 @@ export const VideoShowcase: React.FC = () => {
                 type="button"
                 onClick={togglePlay}
                 aria-label={isPlaying ? 'Pause video' : 'Play video'}
-                className="inline-flex items-center gap-1.5 bg-[#0F3D19]/80 backdrop-blur-md text-white border border-white/15 rounded-full px-3.5 py-2 text-xs font-mono hover:bg-[#0F3D19] hover:border-[#4ADE80]/50 transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4ADE80]"
+                className="group inline-flex items-center gap-1.5 bg-[#0F3D19]/80 backdrop-blur-md text-white border border-white/15 rounded-full px-3.5 py-2 text-xs font-mono hover:bg-[#0F3D19] hover:border-[#F97316]/60 transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FB923C]"
               >
                 {isPlaying ? (
                   <>
-                    <Pause className="w-3.5 h-3.5 text-[#4ADE80]" aria-hidden="true" />
+                    <Pause className="w-3.5 h-3.5 text-[#4ADE80] group-hover:text-[#FB923C] transition-colors" aria-hidden="true" />
                     <span>Pause</span>
                   </>
                 ) : (
                   <>
-                    <Play className="w-3.5 h-3.5 text-[#4ADE80]" aria-hidden="true" />
+                    <Play className="w-3.5 h-3.5 text-[#4ADE80] group-hover:text-[#FB923C] transition-colors" aria-hidden="true" />
                     <span>Play</span>
                   </>
                 )}
@@ -118,16 +118,16 @@ export const VideoShowcase: React.FC = () => {
                 onClick={toggleMute}
                 aria-label={isMuted ? 'Turn sound on' : 'Mute video'}
                 aria-pressed={!isMuted}
-                className="inline-flex items-center gap-1.5 bg-[#0F3D19]/80 backdrop-blur-md text-white border border-white/15 rounded-full px-3.5 py-2 text-xs font-mono hover:bg-[#0F3D19] hover:border-[#4ADE80]/50 transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4ADE80]"
+                className="group inline-flex items-center gap-1.5 bg-[#0F3D19]/80 backdrop-blur-md text-white border border-white/15 rounded-full px-3.5 py-2 text-xs font-mono hover:bg-[#0F3D19] hover:border-[#F97316]/60 transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FB923C]"
               >
                 {isMuted ? (
                   <>
-                    <VolumeX className="w-3.5 h-3.5 text-[#4ADE80]" aria-hidden="true" />
+                    <VolumeX className="w-3.5 h-3.5 text-[#4ADE80] group-hover:text-[#FB923C] transition-colors" aria-hidden="true" />
                     <span>Sound On</span>
                   </>
                 ) : (
                   <>
-                    <Volume2 className="w-3.5 h-3.5 text-[#4ADE80]" aria-hidden="true" />
+                    <Volume2 className="w-3.5 h-3.5 text-[#4ADE80] group-hover:text-[#FB923C] transition-colors" aria-hidden="true" />
                     <span>Mute</span>
                   </>
                 )}

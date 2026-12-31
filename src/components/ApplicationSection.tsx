@@ -209,7 +209,7 @@ export const ApplicationSection: React.FC = () => {
   };
 
   const inputBaseClass =
-    'w-full bg-[#F3F7F4] border rounded-xl px-4 py-3 text-[#0F3D19] text-sm md:text-base placeholder:text-[#2A3F2E]/45 transition-colors duration-150 focus:outline-none focus:border-[#15803D] focus:bg-white disabled:opacity-60';
+    'w-full bg-[#F3F7F4] border rounded-xl px-4 py-3 text-[#0F3D19] text-sm md:text-base placeholder:text-[#2A3F2E]/45 transition-colors duration-150 focus:outline-none focus:border-[#F97316] focus:bg-white disabled:opacity-60';
 
   const labelBaseClass =
     'block text-[11px] font-mono font-medium uppercase tracking-[0.18em] text-[#2A3F2E] mb-2';
@@ -224,7 +224,7 @@ export const ApplicationSection: React.FC = () => {
         <div className="pb-10 md:pb-12 border-b border-[#0F3D19]/10 text-center">
           <blockquote className="font-sans text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#0F3D19]">
             &ldquo;Grow or{' '}
-            <span className="text-[#15803D] underline decoration-[#15803D]/35 decoration-2 underline-offset-8">
+            <span className="text-[#EA580C] underline decoration-[#F97316]/45 decoration-2 underline-offset-8">
               die.
             </span>
             &rdquo;
@@ -302,7 +302,7 @@ export const ApplicationSection: React.FC = () => {
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                   <a
                     href={buildMailtoHref(submission.data)}
-                    className="inline-flex items-center gap-2 bg-[#0F3D19] text-white font-semibold text-sm rounded-full px-6 py-3 hover:bg-[#15803D] transition-colors duration-200 whitespace-nowrap"
+                    className="inline-flex items-center gap-2 bg-[#F97316] text-white font-semibold text-sm rounded-full px-6 py-3 hover:bg-[#EA580C] transition-colors duration-200 whitespace-nowrap"
                   >
                     <Mail className="w-4 h-4" aria-hidden="true" />
                     <span>Send via Email App</span>
@@ -454,10 +454,10 @@ export const ApplicationSection: React.FC = () => {
                       aria-checked={isActive}
                       disabled={isSubmitting}
                       onClick={() => handleChange('primaryGoal', goal)}
-                      className={`text-sm font-medium rounded-xl px-4 py-3 border text-left transition-all duration-150 cursor-pointer disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] ${
+                      className={`text-sm font-medium rounded-xl px-4 py-3 border text-left transition-all duration-150 cursor-pointer disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
                         isActive
-                          ? 'bg-[#0F3D19] text-white border-[#0F3D19] shadow-sm'
-                          : 'bg-[#F3F7F4] text-[#0F3D19] border-[#0F3D19]/15 hover:border-[#15803D]/50 hover:bg-white'
+                          ? 'bg-[#F97316] text-white border-[#F97316] shadow-[0_6px_18px_rgba(249,115,22,0.22)]'
+                          : 'bg-[#F3F7F4] text-[#0F3D19] border-[#0F3D19]/15 hover:border-[#F97316]/50 hover:bg-white'
                       }`}
                     >
                       {goal}
@@ -575,7 +575,7 @@ export const ApplicationSection: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="group w-full bg-[#0F3D19] text-white font-semibold text-base rounded-full py-3.5 px-6 inline-flex items-center justify-center gap-2 hover:bg-[#15803D] transition-colors duration-200 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+                className="group w-full bg-[#F97316] text-white font-semibold text-base rounded-full py-3.5 px-6 inline-flex items-center justify-center gap-2 hover:bg-[#EA580C] transition-colors duration-200 cursor-pointer shadow-[0_10px_28px_rgba(249,115,22,0.22)] disabled:opacity-70 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FB923C] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
               >
                 {isSubmitting ? (
                   <>

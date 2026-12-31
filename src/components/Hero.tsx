@@ -17,14 +17,14 @@ export const Hero: React.FC = () => {
       {/* Subtle flowing silk/flag wave ribbons drifting in slow wind */}
       <HeroSilkWaves />
 
-      {/* Warm golden-yellow ambient glow tucked behind the main headline */}
+      {/* Warm amber-orange ambient glow tucked behind the main headline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-[2%] sm:left-[4%] lg:left-[6%] top-[20%] md:top-[16%] w-[min(740px,96vw)] h-[380px] md:h-[460px] rounded-full blur-[100px] bg-[radial-gradient(ellipse_at_center,rgba(250,204,21,0.24)_0%,rgba(234,179,8,0.12)_42%,rgba(250,204,21,0)_74%)]"
+        className="pointer-events-none absolute left-[2%] sm:left-[4%] lg:left-[6%] top-[20%] md:top-[16%] w-[min(740px,96vw)] h-[380px] md:h-[460px] rounded-full blur-[100px] bg-[radial-gradient(ellipse_at_center,rgba(249,115,22,0.22)_0%,rgba(234,88,12,0.1)_42%,rgba(249,115,22,0)_74%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-[4%] sm:left-[6%] lg:left-[10%] top-[28%] md:top-[26%] w-[min(460px,80vw)] h-[210px] md:h-[250px] rounded-full blur-[64px] bg-[radial-gradient(ellipse_at_center,rgba(253,224,71,0.22)_0%,rgba(250,204,21,0.08)_50%,rgba(250,204,21,0)_78%)]"
+        className="pointer-events-none absolute left-[4%] sm:left-[6%] lg:left-[10%] top-[28%] md:top-[26%] w-[min(460px,80vw)] h-[210px] md:h-[250px] rounded-full blur-[64px] bg-[radial-gradient(ellipse_at_center,rgba(251,146,60,0.2)_0%,rgba(250,204,21,0.08)_50%,rgba(249,115,22,0)_78%)]"
       />
 
       <div className="relative z-10 max-w-6xl w-full mx-auto flex flex-col items-start text-left">
@@ -55,7 +55,7 @@ export const Hero: React.FC = () => {
         <div className="mt-10 flex flex-wrap items-center justify-start gap-5">
           <a
             href="#apply"
-            className="group inline-flex items-center gap-2 bg-white text-[#0F3D19] font-semibold text-sm md:text-base rounded-full px-7 py-3.5 hover:bg-[#4ADE80] transition-colors duration-200 whitespace-nowrap shrink-0 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4ADE80] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F3D19]"
+            className="group inline-flex items-center gap-2 bg-[#F97316] text-white font-semibold text-sm md:text-base rounded-full px-7 py-3.5 hover:bg-[#EA580C] transition-colors duration-200 whitespace-nowrap shrink-0 shadow-[0_10px_28px_rgba(249,115,22,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FB923C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F3D19]"
           >
             <span>Apply to Scale</span>
             <span
@@ -68,7 +68,7 @@ export const Hero: React.FC = () => {
 
           <a
             href="#services"
-            className="inline-flex items-center justify-center text-sm md:text-base font-medium text-white/85 hover:text-white transition-colors duration-150 px-3 py-2.5 whitespace-nowrap shrink-0 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:text-white"
+            className="inline-flex items-center justify-center text-sm md:text-base font-medium text-white/85 hover:text-[#FDBA74] transition-colors duration-150 px-3 py-2.5 whitespace-nowrap shrink-0 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:text-[#FDBA74]"
           >
             See our services
           </a>
@@ -77,9 +77,9 @@ export const Hero: React.FC = () => {
         {/* Understated 1-Line Micro-Proof Strip */}
         <div className="mt-10 flex flex-wrap items-center justify-start gap-x-3 gap-y-1.5 text-[11px] font-mono tracking-[0.16em] text-white/75 uppercase">
           <span>Brand Scaling</span>
-          <span aria-hidden="true">•</span>
+          <span aria-hidden="true" className="text-[#FB923C]">•</span>
           <span>Real Estate Leads</span>
-          <span aria-hidden="true">•</span>
+          <span aria-hidden="true" className="text-[#FB923C]">•</span>
           <span>Wholesale &amp; High-Ticket Funnels</span>
         </div>
       </div>
